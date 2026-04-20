@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dqu5i4xbjqvbk"]
+
+[ext_resource type="Script" uid="uid://b7tfw77wh1p4s" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://dpc6kkystvcyg" path="res://New Piskel (1).png" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://btixvjdltu7gf" path="res://pixel-art-game-scene-with-ground-grass-trees-sky-clouds-character-coins-treasure-chests-and-8-bit-heart-vector (1).jpg" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://csh5oas7ixhmo" path="res://Testing enemy idle.png" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cr80ur0r0fdhc" path="res://enemy.gd" id="4_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(1472.0006, 534.34937)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(20, 139)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(2328, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(11.778976, 10.984026)
+
+[node name="Node2D" type="Node2D" unique_id=1980276592]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1688726532 groups=["player"]]
+script = ExtResource("1_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=195753658]
+position = Vector2(104.5, -134.5)
+scale = Vector2(0.07812497, 0.49218735)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=320920505]
+position = Vector2(114.25, -130.40625)
+scale = Vector2(5.171875, 8.099609)
+texture = ExtResource("2_1bvp3")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1945931546]
+
+[node name="Attack" type="Area2D" parent="Player" unique_id=1709601074]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Attack" unique_id=1578436450]
+position = Vector2(173, -109)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1321676443]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1531511514]
+position = Vector2(1164, 10)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D" unique_id=1604773785]
+position = Vector2(1396, 325)
+scale = Vector2(2.6796875, 0.94140625)
+texture = ExtResource("3_h2yge")
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=879384920 groups=["player"]]
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=182151011 groups=["player"]]
+position = Vector2(638, -111)
+scale = Vector2(16.863636, 14.227273)
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1316665902 groups=["player"]]
+position = Vector2(625, -113)
+scale = Vector2(16.863636, 14.227273)
+texture = ExtResource("4_1bvp3")
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=120378671]
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=465940216]
+visible = false
+offset_top = -830.0
+offset_right = 2237.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="body_entered" from="Player/Attack" to="Player" method="_on_attack_body_entered"]
